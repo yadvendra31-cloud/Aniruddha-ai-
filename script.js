@@ -177,3 +177,9 @@ form.addEventListener("submit", function(e) {
   sendMessage(input.value);
 });
 resizeInput();
+input.addEventListener("input", resizeInput);
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  sendMessage(input.value);
+});
