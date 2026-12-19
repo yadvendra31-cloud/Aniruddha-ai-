@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Aniruddha AI — your curious companion",
+  "short_name": "Aniruddha AI",
+  "description": "A friendly AI chat demo by Aniruddha.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f7f5",
+  "theme_color": "#f7f7f5",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

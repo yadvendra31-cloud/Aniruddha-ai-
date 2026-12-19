@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f7f5">
+    <meta name="description" content="A friendly AI chat demo by Aniruddha.">
+    <title>Aniruddha AI — your curious companion</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="./" aria-label="Aniruddha AI home">
+          <img src="./icon.svg" alt="" width="42" height="42">
+          <span class="brand-copy"><strong>Aniruddha AI</strong><small>Your curious companion</small></span>
+        </a>
+
+        <button class="new-chat-button" id="new-chat" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New chat</span>
+          <kbd>⌘ K</kbd>
+        </button>
+
+        <div class="sidebar-label">YOUR SPACE</div>
+        <button class="history-item active" type="button" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5zM8 8h8M8 12h8M8 16h5"/></svg>
+          <span>New conversation</span>
+        </button>
+
+        <div class="sidebar-bottom">
+          <div class="demo-card">
+            <span class="demo-dot"></span>
+            <div><strong>Demo mode</strong><small>No AI service connected</small></div>
+          </div>
+          <p class="sidebar-note">Made with curiosity <span aria-hidden="true">✦</span></p>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <button class="mobile-brand" id="mobile-new-chat" type="button" aria-label="Start a new chat">
+            <img src="./icon.svg" alt="" width="34" height="34">
+            <span>Aniruddha AI</span>
+          </button>
+          <div class="topbar-center"><span class="online-dot"></span> A little space to think</div>
+          <button class="install-button" id="install-app" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+            <span>Install</span>
+          </button>
+        </header>
+
+        <section class="chat-area" id="chat-area" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <div class="welcome-mark"><img src="./icon.svg" alt="Aniruddha AI robot" width="72" height="72"></div>
+            <p class="eyebrow">A FRESH START</p>
+            <h1>Big ideas start<br>with a <span>hello.</span></h1>
+            <p class="welcome-copy">I’m Aniruddha AI, a friendly chat demo. Ask a question, explore an idea, or just see how it works.</p>
+            <div class="suggestions" aria-label="Try asking">
+              <button class="suggestion" type="button" data-prompt="Give me a little motivation for today">
+                <span class="suggestion-icon mint">✳</span><span><strong>A little motivation</strong><small>Give my day a bright start</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-prompt="Explain how rainbows happen in simple words">
+                <span class="suggestion-icon peach">☼</span><span><strong>Learn something new</strong><small>Explain a curious idea simply</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-prompt="Help me brainstorm a fun weekend project">
+                <span class="suggestion-icon lavender">✦</span><span><strong>Get creative</strong><small>Brainstorm a weekend project</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+          <div class="messages" id="messages"></div>
+        </section>
+
+        <div class="composer-wrap">
+          <form class="composer" id="chat-form">
+            <label class="sr-only" for="message-input">Your message</label>
+            <textarea id="message-input" rows="1" maxlength="2000" placeholder="Message Aniruddha AI..." enterkeyhint="send"></textarea>
+            <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-4.5 14-3-6zM11.5 13 19 5"/></svg>
+            </button>
+          </form>
+          <div class="composer-footer">
+            <span><span class="sparkle" aria-hidden="true">✦</span> A friendly place to explore</span>
+            <span>Enter to send <span class="footer-divider">·</span> Shift + Enter for a new line</span>
+          </div>
+          <p class="disclaimer">Demo only — replies are sample messages, not generated by an AI service.</p>
+        </div>
+      </main>
+    </div>
+    <script src="./script.js" defer></script>
+  </body>
+</html>
