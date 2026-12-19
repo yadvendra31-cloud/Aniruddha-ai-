@@ -117,7 +117,22 @@ async function sendMessage(text) {
 
     console.error(error);
     scrollToLatestMessage();
-  }
+  }function startNewChat() {
+  chatGeneration += 1;
+  messages.replaceChildren();
+  messages.classList.remove("visible");
+  welcome.classList.remove("hidden");
+  input.value = "";
+  resizeInput();
+  input.focus({ preventScroll: true });
+}
+
+input.addEventListener("input", resizeInput);
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  sendMessage(input.value);
+});
 }
 newChatButton.addEventListener("click", startNewChat);
 mobileNewChatButton.addEventListener("click", startNewChat);
