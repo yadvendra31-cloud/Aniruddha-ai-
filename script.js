@@ -170,5 +170,10 @@ if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
     });
   });
 }
+input.addEventListener("input", resizeInput);
 
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+  sendMessage(input.value);
+});
 resizeInput();
