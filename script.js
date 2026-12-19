@@ -90,7 +90,31 @@ function sendMessage(text) {
     scrollToLatestMessage();
   }, 450);
   scrollToLatestMessage();
-}
+fetch("/api/chat", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({ message })
+})
+.then(async (response) => {
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "AI service error");
+  }
+
+  if (generation !== chatGeneration) return;
+
+  addMessage("assistant", data.reply, true);
+  scrollToLatestMessage();
+})
+.catch((error) => {
+  if (generation !== chatGeneration) return;
+
+  addMessage("assistant", "Sorry, AI se connection nahi ho pa raha. Please try again.", true);
+  console.error(error);
+})
 
 function startNewChat() {
   chatGeneration += 1;
