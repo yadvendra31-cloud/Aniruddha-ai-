@@ -20,9 +20,8 @@ export default {
 
       try {
         const body = await request.json();
-        const message = body.message;
 
-        if (!message || typeof message !== "string") {
+        if (!body.message || typeof body.message !== "string") {
           return Response.json(
             { error: "Invalid message" },
             { status: 400 }
@@ -40,7 +39,7 @@ export default {
             body: JSON.stringify({
               contents: [
                 {
-                  parts: [{ text: message }]
+                  parts: [{ text: body.message }]
                 }
               ]
             })
@@ -57,11 +56,10 @@ export default {
           );
         }
 
-        const reply =
-          data.candidates?.[0]?.content?.parts?.[0]?.text;
-
         return Response.json({
-          reply: reply || "No reply received"
+          reply:
+            data.candidates?.[0]?.content?.parts?.[0]?.text ||
+            "No reply received"
         });
 
       } catch (error) {
@@ -73,6 +71,6 @@ export default {
       }
     }
 
-    return new Response("Aniruddha AI Worker is running!");
+    return env.ASSETS.fetch(request);
   }
 };
